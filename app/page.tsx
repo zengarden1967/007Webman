@@ -23,7 +23,7 @@ const services = [
   ["mail", "Email marketing", "Sign-up boxes and email campaigns that bring customers back."],
 ]
 const reasons = [
-  ["20+ years of experience", "Designing and building websites since the early days of the web."],
+  ["25+ years of experience", "Designing and building websites since the early days of the web."],
   ["Constant Contact background", "I designed HTML email campaigns there, so I know what gets people to click."],
   ["You work with me directly", "I design it, I build it, and I answer your emails."],
 ]
