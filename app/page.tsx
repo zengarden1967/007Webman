@@ -93,10 +93,10 @@ export default function Home() {
         <div className="wrap hero">
           <h1>Still advertising on <b>telephone poles?</b></h1>
           <Pic
-            name="adams-roofing-telephone-pole"
-            w={1400}
-            h={1050}
-            alt="Adams Roofing sign nailed to a telephone pole on a back road by a river"
+            name="gutter-cleaning-telephone-pole"
+            w={1640}
+            h={1230}
+            alt="Gutter cleaning sign nailed to a telephone pole on a back road by a river"
             className="lit"
           />
           <h2>Your competition is going to hate your new website.</h2>
