@@ -1,4 +1,6 @@
+import type { Metadata } from "next"
 import { icons } from "@/components/icons"
+import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo"
 import { ContactButton, Pic } from "@/components/site"
 import { PoleVideo } from "@/components/video"
 
@@ -33,9 +35,60 @@ const steps = [
   ["3. Go live", "I build it, test it on phones and computers, and launch it."],
 ]
 
+export const metadata: Metadata = pageMetadata(
+  "",
+  "Graphic Design & Web Development | 007 Webman, Haverhill MA",
+  "Graphic design and web development in Haverhill, MA. 25 years of experience. Custom websites, online stores, SEO, promotional videos and web marketing.",
+)
+
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE_NAME,
+  description: "Graphic design and web development, 25 years of experience.",
+  url: SITE_URL,
+  telephone: "+1-978-930-0367",
+  address: { "@type": "PostalAddress", addressLocality: "Bradford", addressRegion: "MA", addressCountry: "US" },
+  areaServed: [
+    { "@type": "City", name: "Haverhill, MA" },
+    { "@type": "City", name: "Bradford, MA" },
+    { "@type": "Place", name: "Merrimack Valley" },
+  ],
+  knowsAbout: [
+    "Graphic design",
+    "Web development",
+    "Business websites",
+    "E-commerce websites",
+    "Search engine optimization",
+    "Web marketing",
+    "Promotional videos",
+    "Email marketing",
+    "Contact forms",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: [
+      "Graphic design",
+      "Web development",
+      "Business websites",
+      "E-commerce websites",
+      "Search engine optimization",
+      "Web marketing",
+      "Promotional videos",
+      "Email marketing",
+      "Contact forms",
+    ].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
+  },
+}
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className="glow">
         <div className="wrap hero">
           <h1 className="frame">
