@@ -101,7 +101,10 @@ export default function Home() {
           />
           <h2>Your competition is going to hate your new website.</h2>
           <p>I build custom websites that get your business seen, with 25 years in graphic design and web development.</p>
-          <ContactButton>Get my website started</ContactButton>
+          <ContactButton className="btn btn-two">
+            <span className="btn-main">Contact me</span>
+            <span className="btn-sub">Get off the pole.</span>
+          </ContactButton>
         </div>
       </section>
 
