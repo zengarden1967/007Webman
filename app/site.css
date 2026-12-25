@@ -10,6 +10,9 @@ h3 { font-size: 32px; margin-bottom: 8px; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 .btn { background: #ff7a0a; color: #140800; font-weight: 600; padding: 16px 30px; border-radius: 6px; }
 .btn:disabled { opacity: .6; }
+.btn-two { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 14px; padding-bottom: 14px; text-align: center; line-height: 1.15; }
+.btn-main { font-size: 20px; font-weight: 700; }
+.btn-sub { font-size: 14px; font-weight: 600; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-top: 18px; padding-bottom: 18px; }
