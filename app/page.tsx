@@ -91,16 +91,30 @@ export default function Home() {
       />
       <section className="glow">
         <div className="wrap hero">
-          <h1 className="frame">
-            <Pic name="hero-headline" w={940} h={448} alt="Professional websites that convert visitors into clients." />
-            <span>Your outdated website is costing you clients.</span>
-          </h1>
+          <h1>Still advertising on <b>telephone poles?</b></h1>
+          <Pic
+            name="adams-roofing-telephone-pole"
+            w={1400}
+            h={1050}
+            alt="Adams Roofing sign nailed to a telephone pole on a back road by a river"
+            className="lit"
+          />
+          <h2>Your competition is going to hate your new website.</h2>
+          <p>I build custom websites that get your business seen, with 25 years in graphic design and web development.</p>
+          <ContactButton>Get my website started</ContactButton>
+        </div>
+      </section>
+
+      <section className="wrap pole" id="video">
+        <h2>A website beats <b>a sign on a pole.</b></h2>
+        <p>Watch my video and see why.</p>
+        <PoleVideo />
+        <ContactButton>Contact Me</ContactButton>
+      </section>
+
+      <section className="glow">
+        <div className="wrap desk">
           <Pic name="hero-picture" w={878} h={584} alt="007 Webman at work" className="lit" />
-          <div className="pitch">
-            <h2>Your website should be <b>making you money.</b></h2>
-            <p>I build websites that help customers find you, contact you and buy from you. Design, search and marketing, all handled by one person.</p>
-            <ContactButton>Let’s fix that today. Contact me.</ContactButton>
-          </div>
           <div className="offers">
             <h3>What I build into your website</h3>
             <ul className="checks">{offers.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -137,13 +151,6 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="wrap pole" id="video">
-        <h2>Still Advertising on <b>Telephone Poles?</b></h2>
-        <p>See why a professional website beats a sign on a pole.</p>
-        <PoleVideo />
-        <ContactButton>Contact Me</ContactButton>
       </section>
 
       <section className="wrap steps">
