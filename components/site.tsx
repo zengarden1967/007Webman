@@ -12,6 +12,15 @@ export function Pic({ name, w, h, alt, className }: { name: string; w: number; h
   )
 }
 
+export function Logo() {
+  return (
+    <picture>
+      <source media="(max-width: 600px)" srcSet="/images/007-webman-logo-phone.webp" />
+      <img src="/images/007-webman-logo-desktop.webp" width={1200} height={403} alt="007 Webman Web Development" />
+    </picture>
+  )
+}
+
 const dialog = (id = "contact-form") => document.getElementById(id) as HTMLDialogElement
 export function ContactButton({ children = "Contact me", className = "btn" }: { children?: ReactNode; className?: string }) {
   const open = () => {
@@ -33,7 +42,7 @@ export function Header() {
   return (
     <header className="wrap top">
       <button type="button" className="burger" aria-label="Open menu" onClick={() => dialog("menu").showModal()}><i /><i /><i /></button>
-      <Link href="/" className="logo"><Pic name="logo-badge" w={1580} h={530} alt="007 Webman Web Development" /></Link>
+      <Link href="/" className="logo"><Logo /></Link>
       <nav className="bar">{links}</nav>
       <dialog id="menu" aria-label="Menu">
         <button type="button" className="close" aria-label="Close menu" onClick={() => dialog("menu").close()}>✕</button>
@@ -48,7 +57,7 @@ export function Footer() {
     <>
       <section className="glow cta">
         <div className="box">
-          <Pic name="logo-badge" w={1580} h={530} alt="007 Webman Web Development" />
+          <Logo />
           <h2>Let’s get online.</h2>
           <p>Tell me about your business and what you need. I’ll write back personally.</p>
           <ContactButton />
@@ -102,7 +111,7 @@ function ContactForm() {
   return (
     <dialog id="contact-form" aria-labelledby="form-title">
       <button type="button" className="close" aria-label="Close form" onClick={() => dialog().close()}>✕</button>
-      <Pic name="logo-badge" w={1580} h={530} alt="007 Webman Web Development" />
+      <Logo />
       <h2 id="form-title">Tell me about your project</h2>
       <form onSubmit={send}>
         <label>Name<input name="name" autoComplete="name" required /></label>
