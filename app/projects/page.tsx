@@ -1,10 +1,12 @@
 import type { Metadata } from "next"
 import { Project } from "@/components/project"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Current Projects | 007 Webman Web Development",
-  description: "See the websites I’m building right now: an online store and a career website that helps a job seeker stand out.",
-}
+export const metadata: Metadata = pageMetadata(
+  "/projects",
+  "Current Projects | 007 Webman, Haverhill MA",
+  "Current website projects designed and built by 007 Webman, including an online store and custom resume websites.",
+)
 
 const sticky = [
   { file: "project-sticky-home", label: "Home" },

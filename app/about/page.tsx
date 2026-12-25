@@ -1,4 +1,12 @@
+import type { Metadata } from "next"
 import { ContactButton, Pic } from "@/components/site"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata: Metadata = pageMetadata(
+  "/about",
+  "About 007 Webman | Graphic Design & Web Development",
+  "007 Webman provides graphic design and web development in Haverhill, MA, with 25 years of experience. You work directly with the designer.",
+)
 
 export default function About() {
   return (

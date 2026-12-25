@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next"
-
-const site = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "007webman.com"}`
+import { SITE_URL } from "@/lib/seo"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/about", "/projects"].map((path) => ({ url: site + path }))
+  return ["", "/about", "/projects"].map((path) => ({ url: SITE_URL + path }))
 }
