@@ -7,7 +7,7 @@ export default function About() {
       <div>
         <h1>Mark Colby</h1>
         <h3>Web developer and designer</h3>
-        <p>I’ve been designing and building websites for over 20 years. I started by hand-coding sites in Dreamweaver, long before anyone looked at a website on a phone.</p>
+        <p>I’ve been designing and building websites for 25+ years. I started by hand-coding sites in Dreamweaver, long before anyone looked at a website on a phone.</p>
         <p>I later worked as an email marketing HTML designer at Constant Contact in Peabody, Massachusetts, turning design into results businesses could measure.</p>
         <p>Today I build fast, modern websites that work on every screen. I check every detail, from the layout to the spelling, before a site goes live.</p>
         <ContactButton />
