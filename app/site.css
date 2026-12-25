@@ -200,3 +200,7 @@ li, p { text-wrap: pretty; }
   .video span { width: 72px; height: 72px; }
   .video span svg { width: 36px; height: 36px; }
 }
+
+/* ---- Watch My Video menu link ---- */
+.play { color: #ff8a1f; font-size: .75em; margin-right: .35em; }
+#video { padding-top: 40px; margin-top: 44px; }

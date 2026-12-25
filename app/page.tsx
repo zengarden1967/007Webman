@@ -86,7 +86,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap pole">
+      <section className="wrap pole" id="video">
         <h2>Still Advertising on <b>Telephone Poles?</b></h2>
         <p>See why a professional website beats a sign on a pole.</p>
         <PoleVideo />
