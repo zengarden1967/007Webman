@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header className="wrap top">
       <button type="button" className="burger" aria-label="Open menu" onClick={() => dialog("menu").showModal()}><i /><i /><i /></button>
-      <Link href="/" className="logo"><Pic name="logo-menu" w={1304} h={253} alt="007 Webman" /></Link>
+      <Link href="/" className="logo"><Pic name="logo-badge" w={1580} h={530} alt="007 Webman Web Development" /></Link>
       <nav className="bar">{links}</nav>
       <dialog id="menu" aria-label="Menu">
         <button type="button" className="close" aria-label="Close menu" onClick={() => dialog("menu").close()}>✕</button>
