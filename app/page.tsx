@@ -1,5 +1,26 @@
+import { icons } from "@/components/icons"
 import { ContactButton, Pic } from "@/components/site"
 
+const offers = [
+  "E-commerce websites with shopping carts and credit card processing",
+  "Search engine optimization (SEO)",
+  "Web marketing",
+  "Promotional videos",
+  "Email sign-up boxes",
+  "Pop-ups that grow your mailing list",
+  "Google site listings",
+  "Site maps for search engines",
+  "Alt tags on every image",
+  "Custom favicon (browser tab icon)",
+]
+const services = [
+  ["cart", "Online stores", "Shopping carts and credit card processing, so customers can buy right on your site."],
+  ["search", "Search engine optimization", "So people can find you when they search for what you do."],
+  ["popup", "Pop-up boxes", "Catch visitors before they leave and add them to your mailing list."],
+  ["form", "Professional web forms", "An easy way for your visitors to contact you, day or night."],
+  ["video", "Promotional videos", "Show people what you do in seconds."],
+  ["mail", "Email marketing", "Sign-up boxes and email campaigns that bring customers back."],
+]
 const reasons = [
   ["20+ years of experience", "Designing and building websites since the early days of the web."],
   ["Constant Contact background", "I designed HTML email campaigns there, so I know what gets people to click."],
@@ -21,9 +42,14 @@ export default function Home() {
             <span>Your outdated website is costing you clients.</span>
           </h1>
           <Pic name="hero-picture" w={878} h={584} alt="007 Webman at work" className="lit" />
-          <div className="intro">
-            <p>I design and build custom websites for small businesses, from the first sketch to the day you go live.</p>
+          <div className="pitch">
+            <h2>Your website should be <b>making you money.</b></h2>
+            <p>I build websites that help customers find you, contact you and buy from you. Design, search and marketing, all handled by one person.</p>
             <ContactButton>Let’s fix that today. Contact me.</ContactButton>
+          </div>
+          <div className="offers">
+            <h3>What I build into your website</h3>
+            <ul className="checks">{offers.map((o) => <li key={o}>{o}</li>)}</ul>
           </div>
         </div>
       </section>
@@ -46,6 +72,15 @@ export default function Home() {
               <Pic name="after-example" w={1024} h={783} alt="A modern construction company website" className="shot" />
               <ul className="yes"><li>Modern, professional look</li><li>Easy to navigate</li><li>Clear message up front</li><li>Easy to call or text</li></ul>
             </div>
+          </div>
+          <h2 className="more">A great look is only the start. <b>Here’s what else I do.</b></h2>
+          <div className="services">
+            {services.map(([icon, t, d]) => (
+              <div key={t}>
+                <svg viewBox="0 0 120 90" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[icon]}</svg>
+                <div><h3>{t}</h3><p>{d}</p></div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

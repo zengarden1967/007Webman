@@ -36,6 +36,7 @@ export function Header() {
     <>
       <Link href="/" className={path === "/" ? "on" : ""} onClick={() => dialog("menu").close()}>Home</Link>
       <Link href="/about" className={path === "/about" ? "on" : ""} onClick={() => dialog("menu").close()}>About</Link>
+      <Link href="/projects" className={path === "/projects" ? "on" : ""} onClick={() => dialog("menu").close()}>Current Projects</Link>
       <ContactButton className="">Contact</ContactButton>
     </>
   )
