@@ -1,5 +1,6 @@
 import { icons } from "@/components/icons"
 import { ContactButton, Pic } from "@/components/site"
+import { PoleVideo } from "@/components/video"
 
 const offers = [
   "E-commerce websites with shopping carts and credit card processing",
@@ -83,6 +84,13 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section className="wrap pole">
+        <h2>Still Advertising on <b>Telephone Poles?</b></h2>
+        <p>See why a professional website beats a sign on a pole.</p>
+        <PoleVideo />
+        <ContactButton>Contact Me</ContactButton>
       </section>
 
       <section className="wrap steps">

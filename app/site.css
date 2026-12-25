@@ -183,3 +183,20 @@ li, p { text-wrap: pretty; }
   #menu nav a, #menu nav button { font-size: 38px; padding: 16px 8px; }
   .track img { object-fit: cover; }
 }
+
+/* ---- Home page: telephone pole video ---- */
+.pole { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-top: 84px; text-align: center; }
+.pole h2 b { color: #ff9a2e; }
+.pole > p { max-width: 640px; }
+.video { width: 100%; max-width: 800px; aspect-ratio: 16 / 9; margin-top: 12px; border-radius: 12px; overflow: hidden; background: #0b0a09; }
+.video iframe, .video button { display: block; width: 100%; height: 100%; border: 0; padding: 0; }
+.video button { position: relative; cursor: pointer; background: none; }
+.video img { width: 100%; height: 100%; object-fit: cover; }
+.video span { position: absolute; inset: 0; margin: auto; width: 96px; height: 96px; display: grid; place-items: center; border-radius: 50%; background: #ff7a0a; color: #140800; box-shadow: 0 0 32px rgba(255, 122, 10, .6); }
+.video span svg { width: 48px; height: 48px; margin-left: 6px; }
+.video button:hover span, .video button:focus-visible span { transform: scale(1.08); }
+@media (max-width: 600px) {
+  .video { width: calc(100% + 40px); max-width: none; margin-left: -20px; margin-right: -20px; border-radius: 0; }
+  .video span { width: 72px; height: 72px; }
+  .video span svg { width: 36px; height: 36px; }
+}
