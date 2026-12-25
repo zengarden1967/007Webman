@@ -92,13 +92,16 @@ export default function Home() {
       <section className="glow">
         <div className="wrap hero">
           <h1>Still advertising on <b>telephone poles?</b></h1>
-          <Pic
-            name="adams-roofing-telephone-pole"
-            w={1400}
-            h={1050}
-            alt="Adams Roofing sign nailed to a telephone pole on a back road by a river"
-            className="lit"
-          />
+          <picture>
+            <source media="(max-width: 600px)" srcSet="/images/gutter-cleaning-telephone-pole-phone.webp" />
+            <img
+              src="/images/gutter-cleaning-telephone-pole-ipad.webp"
+              width={1640}
+              height={1230}
+              alt="Gutter cleaning sign nailed to a telephone pole on a back road by a river"
+              className="lit"
+            />
+          </picture>
           <h2>Your competition is going to hate your new website.</h2>
           <p>I build custom websites that get your business seen, with 25 years in graphic design and web development.</p>
           <ContactButton className="btn btn-two">
