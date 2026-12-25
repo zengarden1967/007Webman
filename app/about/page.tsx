@@ -3,7 +3,7 @@ import { ContactButton, Pic } from "@/components/site"
 export default function About() {
   return (
     <section className="wrap about">
-      <Pic name="mark-colby-full" w={1086} h={1448} alt="Mark Colby at his desk in a black t-shirt, with the 007 Webman logo on his monitor" className="lit" />
+      <Pic name="mark-colby-desk" w={1086} h={1448} alt="Mark Colby at his desk in a black t-shirt, with the 007 Webman website on his monitor" className="lit" />
       <div>
         <h1>Mark Colby</h1>
         <h3>Web developer and designer</h3>
