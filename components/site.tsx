@@ -12,6 +12,51 @@ export function Pic({ name, w, h, alt, className }: { name: string; w: number; h
   )
 }
 
+type Size = [number, number]
+export function Pic3({ src, desktop, ipad, phone, alt, className, eager }: {
+  src: string; desktop: Size; ipad: Size; phone: Size; alt: string; className?: string; eager?: boolean
+}) {
+  return (
+    <picture>
+      <source media="(max-width: 767px)" srcSet={`${src}-phone.webp`} width={phone[0]} height={phone[1]} />
+      <source media="(max-width: 1099px)" srcSet={`${src}-ipad.webp`} width={ipad[0]} height={ipad[1]} />
+      <img
+        src={`${src}-desktop.webp`}
+        width={desktop[0]}
+        height={desktop[1]}
+        alt={alt}
+        className={className}
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
+      />
+    </picture>
+  )
+}
+
+function VideoPopup({ open, onClose }: { open: boolean; onClose: () => void }) {
+  return (
+    <dialog
+      id="video-pop"
+      aria-label="Watch My Video"
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && dialog("video-pop").close()}
+    >
+      <button type="button" className="close" aria-label="Close video" onClick={() => dialog("video-pop").close()}>✕</button>
+      <div className="pop-frame">
+        {open && (
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/LBVvROBDRuU?autoplay=1&playsinline=1&rel=0"
+            title="Watch My Video, 007 Webman"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        )}
+      </div>
+    </dialog>
+  )
+}
+
 export function Logo() {
   return (
     <picture>
@@ -32,12 +77,18 @@ export function ContactButton({ children = "Contact me", className = "btn" }: { 
 
 export function Header() {
   const path = usePathname()
+  const [video, setVideo] = useState(false)
+  const openVideo = () => {
+    dialog("menu").close()
+    setVideo(true)
+    dialog("video-pop").showModal()
+  }
   const links = (
     <>
       <Link href="/" className={path === "/" ? "on" : ""} onClick={() => dialog("menu").close()}>Home</Link>
       <Link href="/about" className={path === "/about" ? "on" : ""} onClick={() => dialog("menu").close()}>About</Link>
       <Link href="/projects" className={path === "/projects" ? "on" : ""} onClick={() => dialog("menu").close()}>Current Projects</Link>
-      <Link href="/#video" onClick={() => dialog("menu").close()}><span className="play" aria-hidden="true">▶&#xFE0E;</span>Watch My Video</Link>
+      <button type="button" onClick={openVideo}><span className="play" aria-hidden="true">▶&#xFE0E;</span>Watch My Video</button>
       <ContactButton className="">Contact</ContactButton>
     </>
   )
@@ -50,6 +101,7 @@ export function Header() {
         <button type="button" className="close" aria-label="Close menu" onClick={() => dialog("menu").close()}>✕</button>
         <nav>{links}</nav>
       </dialog>
+      <VideoPopup open={video} onClose={() => setVideo(false)} />
     </header>
   )
 }
